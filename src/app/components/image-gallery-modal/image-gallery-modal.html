@@ -1,0 +1,15 @@
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeModal()">X</button>
+    <img [src]="photos[currentIndex].path" alt="Full Screen Photo">
+
+    <button class="nav-button prev" (click)="prevImage()">&lt;</button>
+    <button class="nav-button next" (click)="nextImage()">&gt;</button>
+
+    <div class="photo-details-modal">
+      <p><strong>Raza:</strong> {{ photos[currentIndex].breed }}</p>
+      <p><strong>Fecha nacimiento:</strong> {{ photos[currentIndex].dateOfBirth | date:'dd-MM-yyyy' }}</p>
+      <p><strong>Precio:</strong> {{ photos[currentIndex].price | currency:'EUR':'symbol':'1.2-2' }}</p>
+    </div>
+  </div>
+</div>

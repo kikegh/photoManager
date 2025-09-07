@@ -1,0 +1,201 @@
+.gallery-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+
+  .view-mode-selector button {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+
+    &.active {
+      background-color: #007bff;
+      color: white;
+      border-color: #007bff;
+    }
+
+    &:hover:not(.active) {
+      background-color: #e9e9e9;
+    }
+  }
+
+  .thumbnail-size-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="range"] {
+      width: 150px;
+    }
+  }
+}
+
+.photo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  justify-content: center; // Center items in the gallery
+
+  .photo-item {
+    border: 1px solid #ccc;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center; // Center content within item
+    text-align: center; // Center text
+
+    img {
+      display: block;
+      object-fit: cover; // Ensure images cover the area without distortion
+    }
+
+    .photo-details {
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #555;
+
+      button {
+        margin-top: 5px;
+        padding: 5px 10px;
+        border: 1px solid #007bff;
+        background-color: #007bff;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: #0056b3;
+        }
+
+        & + button {
+          margin-left: 5px;
+        }
+      }
+
+      .edit-form {
+        input {
+          width: calc(100% - 10px); // Adjust for padding
+          padding: 5px;
+          margin-bottom: 5px;
+          border: 1px solid #ddd;
+          border-radius: 4px;
+        }
+      }
+    }
+  }
+
+  // List View Specific Styles
+  &.list-view {
+    flex-direction: column; // Stack items vertically
+    align-items: center; // Center the list items
+
+    .photo-item {
+      width: 80%; // Make list items wider
+      max-width: 600px; // Limit max width for readability
+      flex-direction: row; // Image and details side-by-side
+      text-align: left;
+      padding: 15px;
+
+      img {
+        width: 100px; // Fixed width for list view image
+        height: 100px; // Fixed height for list view image
+        margin-right: 15px;
+      }
+
+      .photo-details {
+        flex-grow: 1; // Allow details to take remaining space
+      }
+    }
+  }
+
+  // Thumbnail View Specific Styles
+  &.thumbnail-view {
+    .photo-item {
+      // Remove fixed width/height from photo-item, let it grow
+      // Remove overflow: hidden;
+      img {
+        // Image will be the size of the thumbnail
+        width: var(--thumbnail-size); // Use CSS variable for dynamic sizing
+        height: var(--thumbnail-size); // Use CSS variable for dynamic sizing
+        object-fit: cover; // Ensure images cover the area without distortion
+      }
+      .photo-details {
+        // Ensure details are always visible below the image
+        width: 100%; // Take full width of the photo-item
+        padding: 5px 0; // Add some padding
+      }
+    }
+  }
+}
+
+.gallery-controls {
+  // ... existing styles ...
+
+  .admin-actions {
+    margin-left: auto; // Push to the right
+    button {
+      padding: 8px 15px;
+      border: 1px solid #dc3545;
+      background-color: #dc3545;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover:not(:disabled) {
+        background-color: #c82333;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+.photo-gallery {
+  // ... existing styles ...
+
+  .photo-item {
+    position: relative; // For positioning the checkbox
+    // ... existing styles ...
+
+    &.selected {
+      border: 2px solid #007bff; // Highlight selected items
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    .selection-checkbox {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 10; // Ensure checkbox is above image
+      input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+      }
+    }
+
+    .photo-details {
+      // ... existing styles ...
+    }
+  }
+}

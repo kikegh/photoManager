@@ -1,0 +1,11 @@
+<ng-container *ngIf="isAdminLoggedIn$ | async; else adminLogin">
+  <app-header></app-header>
+  <main class="content">
+    <router-outlet></router-outlet>
+    <button (click)="adminAuthService.logout()">Logout Admin</button>
+  </main>
+</ng-container>
+
+<ng-template #adminLogin>
+  <app-admin-login (loginSuccess)="onAdminLoginSuccess()"></app-admin-login>
+</ng-template>

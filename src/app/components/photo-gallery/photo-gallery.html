@@ -1,0 +1,51 @@
+<div class="gallery-controls">
+  <div class="view-mode-selector">
+    <button (click)="changeViewMode('list')" [class.active]="viewMode === 'list'">Lista</button>
+    <button (click)="changeViewMode('thumbnail')" [class.active]="viewMode === 'thumbnail'">Miniatura</button>
+  </div>
+
+  <div *ngIf="viewMode === 'thumbnail'" class="thumbnail-size-selector">
+    <label for="thumbnailSize">Tamaño de miniatura:</label>
+    <input type="range" id="thumbnailSize" min="50" max="300" [(ngModel)]="thumbnailSize" (input)="updateThumbnailSize($event)">
+    <span>{{ thumbnailSize }}px</span>
+  </div>
+
+  <div *ngIf="(isAdminLoggedIn$ | async) && photos.length > 0" class="admin-actions">
+    <button (click)="deleteSelectedPhotos()" [disabled]="selectedPhotoIds.size === 0">Eliminar Seleccionadas ({{ selectedPhotoIds.size }})</button>
+    <!-- Album management buttons will go here later -->
+  </div>
+</div>
+
+<div class="photo-gallery" [class.list-view]="viewMode === 'list'" [class.thumbnail-view]="viewMode === 'thumbnail'" [style.--thumbnail-size.px]="thumbnailSize">
+  <div *ngFor="let photo of photos; let i = index" class="photo-item" [class.selected]="isPhotoSelected(photo.id)">
+    <div *ngIf="isAdminLoggedIn$ | async" class="selection-checkbox">
+      <input type="checkbox" [checked]="isPhotoSelected(photo.id)" (change)="togglePhotoSelection(photo.id)">
+    </div>
+    <img [src]="photo.path" alt="Photo" (click)="openModal(i)">
+    <div class="photo-details">
+      <ng-container *ngIf="editingPhotoId !== photo.id; else editMode">
+        <p><strong>Raza:</strong> {{ photo.breed }}</p>
+        <p><strong>Fecha nacimiento:</strong> {{ photo.dateOfBirth | date:'dd-MM-yyyy' }}</p>
+        <p><strong>Precio:</strong> {{ photo.price | currency:'EUR':'symbol':'1.2-2' }}</p>
+        <button *ngIf="isAdminLoggedIn$ | async" (click)="startEdit(photo)">Editar</button>
+      </ng-container>
+      <ng-template #editMode>
+        <div class="edit-form">
+          <p><strong>Raza:</strong> <input type="text" [(ngModel)]="editedPhoto!.breed"></p>
+          <p><strong>Fecha nacimiento:</strong> <input type="date" [(ngModel)]="editedPhoto!.dateOfBirth"></p>
+          <p><strong>Precio:</strong> <input type="number" [(ngModel)]="editedPhoto!.price"></p>
+          <button (click)="saveEdit()">Guardar</button>
+          <button (click)="cancelEdit()">Cancelar</button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<!-- Image Gallery Modal -->
+<app-image-gallery-modal
+  *ngIf="showModal"
+  [photos]="photos"
+  [initialIndex]="selectedImageIndex"
+  (close)="closeModal()">
+</app-image-gallery-modal>
