@@ -13,7 +13,7 @@ export interface Photo {
   providedIn: 'root'
 })
 export class PhotoService {
-  private readonly LOCAL_STORAGE_KEY = 'photo_gallery_data';
+  private readonly LOCAL_STORAGE_KEY = 'photo_gallery_data_v2';
   private _photos = new BehaviorSubject<Photo[]>([]);
 
   photos$: Observable<Photo[]> = this._photos.asObservable();

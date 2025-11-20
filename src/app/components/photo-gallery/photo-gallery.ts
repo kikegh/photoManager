@@ -95,4 +95,31 @@ export class PhotoGallery implements OnInit {
       this.selectedPhotoIds.clear();
     }
   }
+
+  onFileSelected(event: Event): void {
+    const element = event.currentTarget as HTMLInputElement;
+    let fileList: FileList | null = element.files;
+    if (fileList) {
+      for (let i = 0; i < fileList.length; i++) {
+        const file = fileList[i];
+        const reader = new FileReader();
+
+        reader.onload = (e: any) => {
+          const imageUrl = e.target.result;
+          const fileName = file.name.split('.').slice(0, -1).join('.'); // Get file name without extension
+
+          const newPhoto: Photo = {
+            id: `photo-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`, // Simple unique ID
+            breed: fileName,
+            dateOfBirth: '01/01/1900',
+            price: 0, // Corrected to number
+            path: imageUrl // Corrected to path
+          };
+          this.photoService.addPhoto(newPhoto);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  }
+
 }

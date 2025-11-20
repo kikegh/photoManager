@@ -10,8 +10,10 @@
     <span>{{ thumbnailSize }}px</span>
   </div>
 
-  <div *ngIf="(isAdminLoggedIn$ | async) && photos.length > 0" class="admin-actions">
+  <div *ngIf="isAdminLoggedIn$ | async" class="admin-actions">
     <button (click)="deleteSelectedPhotos()" [disabled]="selectedPhotoIds.size === 0">Eliminar Seleccionadas ({{ selectedPhotoIds.size }})</button>
+    <input type="file" #fileInput style="display: none;" multiple (change)="onFileSelected($event)" accept="image/*">
+    <button (click)="fileInput.click()">Subir Fotos</button>
     <!-- Album management buttons will go here later -->
   </div>
 </div>
